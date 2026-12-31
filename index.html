@@ -72,7 +72,7 @@ section{scroll-margin-top:72px}
 </style>
 <header class="nav" id="top">
   <div class="wrap">
-    <a class="logo" href="#top">nam ki tae <small>남기태</small></a>
+    <a class="logo" href="#top">NAM KI TAE <small>남기태</small></a>
     <button class="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="menu" aria-label="주 메뉴">
       <a href="#expertise">전문분야</a>
@@ -648,7 +648,7 @@ footer p{margin-top:22px;line-height:1.8;max-width:70em;font-size:12.5px;color:#
 <footer>
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#top">nam ki tae</a>
+      <a class="logo" href="#top">NAM KI TAE</a>
       <nav aria-label="하단 메뉴"><a href="#business">사업</a><a href="#book">저서 소개</a><a href="#career">활동 이력</a><a href="#blog">마케팅 블로그</a><a href="#top">맨 위로 ↑</a></nav>
     </div>
     <div class="links">
@@ -793,6 +793,15 @@ html.js body:not(.entered) .hero h1 i{animation-play-state:paused}
   .menu a::after{display:none}
   .menu .cta{margin-top:16px;border:1px solid var(--accent)!important;color:var(--accent);text-align:center;padding:15px!important}
 }
+
+/* uppercase wordmark */
+.logo{font-size:23px;letter-spacing:.16em}
+.logo small{letter-spacing:.08em}
+@media (max-width:420px){.logo{font-size:19px;letter-spacing:.13em;gap:9px}}
+/* tall blocks on phones: show rows one by one, never wait on the whole block */
+.brows.reveal{opacity:1;transform:none}
+.brow{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease,background .3s}
+.brow.in{opacity:1;transform:none}
 /* floating sound button */
 .snd{position:fixed;right:22px;bottom:22px;z-index:70;border-radius:999px;padding:13px 20px 13px 17px;font-size:13.5px;letter-spacing:.02em;background:rgba(8,12,10,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);color:#f5f0e4;box-shadow:0 12px 34px rgba(0,0,0,.5);gap:11px}
 .snd em{display:inline!important}
@@ -804,7 +813,7 @@ html.js body:not(.entered) .hero h1 i{animation-play-state:paused}
 @keyframes sndPulse{0%{box-shadow:0 0 0 0 rgba(219,181,110,.5),0 12px 34px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 18px rgba(219,181,110,0),0 12px 34px rgba(0,0,0,.5)}}
 html.js body:not(.entered) .snd{display:none}
 @media (max-width:900px){.snd{right:14px;bottom:14px;margin:0}}
-@media (prefers-reduced-motion:reduce){.intro{display:grid;animation:none}.intro.go{display:none}.snd{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.brow{opacity:1;transform:none}.intro{display:grid;animation:none}.intro.go{display:none}.snd{animation:none!important}}
 
 </style>
 <script>
@@ -819,9 +828,11 @@ html.js body:not(.entered) .snd{display:none}
   // reveal on scroll
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-    $$('.reveal').forEach(function(el){io.observe(el)});
-  } else { $$('.reveal').forEach(function(el){el.classList.add('in')}); }
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});
+    $$('.reveal,.brow').forEach(function(el){io.observe(el)});
+  } else { $$('.reveal,.brow').forEach(function(el){el.classList.add('in')}); }
+  // safety net: anything already scrolled past is shown even if the observer missed it
+  window.addEventListener('scroll',function(){var h=window.innerHeight;$$('.reveal:not(.in),.brow:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<h*0.96) el.classList.add('in')})},{passive:true});
 
   // manifesto: words fill from dim to white as you scroll
   var m=$('#manifesto'), words=m.textContent.trim().split(/\s+/);
