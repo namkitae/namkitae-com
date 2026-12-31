@@ -672,7 +672,8 @@ body{color:var(--text)}
 ::selection{background:#dbb56e;color:#0a0e0c}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--mx,70%) var(--my,20%),rgba(219,181,110,.10),transparent 60%)}
-main,footer,.nav{position:relative;z-index:2}
+main,footer{position:relative;z-index:2}
+.nav{position:sticky;top:0;z-index:50}
 .intro{position:fixed;inset:0;z-index:100;background:#050807;display:grid;place-items:center;pointer-events:none;animation:introOut .9s cubic-bezier(.7,0,.2,1) 1.5s forwards}
 .intro div{text-align:center}
 .intro span{display:block;font-family:var(--serif);font-size:clamp(40px,7vw,84px);color:#f5f0e4;letter-spacing:-.01em;animation:introIn .9s ease both}
@@ -777,6 +778,21 @@ html.js body:not(.entered) .hero h1 i{animation-play-state:paused}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 @media (max-width:900px){.snd{margin-left:auto}.snd em{display:none}}
 
+
+/* mobile menu fix: solid panel, burger on the left */
+@media (max-width:900px){
+  .nav{background:rgba(8,12,10,.94)}
+  .nav .wrap{justify-content:flex-start;gap:14px;padding:0 18px}
+  .burger{order:-1;border-color:rgba(255,255,255,.25);flex:none}
+  .burger span{background:#f5f0e4;transition:transform .25s,opacity .25s}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .menu{top:68px;left:0;right:0;background:#080c0a;padding:6px 22px 26px;border-bottom:1px solid rgba(219,181,110,.35);box-shadow:0 30px 60px rgba(0,0,0,.7);max-height:calc(100vh - 68px);overflow:auto}
+  .menu a{font-size:17px;padding:17px 2px!important;border-bottom:1px solid rgba(255,255,255,.1);color:#f5f0e4}
+  .menu a::after{display:none}
+  .menu .cta{margin-top:16px;border:1px solid var(--accent)!important;color:var(--accent);text-align:center;padding:15px!important}
+}
 /* floating sound button */
 .snd{position:fixed;right:22px;bottom:22px;z-index:70;border-radius:999px;padding:13px 20px 13px 17px;font-size:13.5px;letter-spacing:.02em;background:rgba(8,12,10,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);color:#f5f0e4;box-shadow:0 12px 34px rgba(0,0,0,.5);gap:11px}
 .snd em{display:inline!important}
