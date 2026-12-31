@@ -93,7 +93,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn{font:inherit;font-weight:700;font-size:15px;padding:15px 24px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1a0607;display:inline-flex;gap:12px;align-items:center;transition:transform .25s,background .25s}
 .btn.line{background:none;color:var(--gold)}
 .btn:hover{transform:translateY(-2px);background:#f3d79b;color:#1a0607}
-.copied{font-size:13px;color:var(--gold);margin-top:12px;min-height:1.6em}
+.btn.big{font-size:19px;padding:22px 40px;gap:18px;letter-spacing:-.01em;box-shadow:0 18px 44px rgba(227,189,114,.22)}
+.btn.big span{font-size:22px;transition:transform .25s}.btn.big:hover span{transform:translateX(6px)}
+@media (max-width:860px){.btn.big{width:100%;justify-content:center;padding:20px 24px}}
 footer{border-top:1px solid rgba(255,255,255,.1);padding:34px 0 46px;font-size:13px;color:var(--mute);text-align:center}
 footer a{color:var(--gold);border-bottom:1px solid rgba(227,189,114,.4)}
 @media (max-width:860px){.letter .grid{grid-template-columns:1fr;gap:44px}.photo{max-width:380px}.trio{grid-template-columns:1fr}.trio div{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.mean{padding-top:80px}.letter{padding:80px 0}.hero .in{padding-bottom:7vh}}
@@ -138,10 +140,8 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(227,189,114,.4)}
       <p>2027년, 가정에 건강과 웃음이 가득하고 하시는 일마다 좋은 결실이 있기를 기원합니다. 새해 복 많이 받으십시오.</p>
       <div class="sign"><span class="seal" style="font-size:22px">福</span><div><div class="d">2027년 1월 1일</div><div class="n">남기태 올림</div></div></div>
       <div class="acts">
-        <button class="btn" id="copy" type="button">새해 인사 링크 복사 <span>⧉</span></button>
-        <a class="btn line" href="../">남기태.com 둘러보기 <span>→</span></a>
+        <a class="btn big" href="../">남기태.com 둘러보기 <span>→</span></a>
       </div>
-      <p class="copied" id="copied" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -171,13 +171,6 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(227,189,114,.4)}
     frame();
   }
 
-  // copy link
-  var btn=document.getElementById('copy'), out=document.getElementById('copied'), url='https://남기태.com/2027/';
-  btn.addEventListener('click',function(){
-    function ok(){out.textContent='링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내 보세요.'}
-    function fail(){out.textContent='복사가 되지 않았습니다. 주소: '+url}
-    try{navigator.clipboard.writeText(url).then(ok,fail)}catch(e){fail()}
-  });
 })();
 </script>
 </body>
